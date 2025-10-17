@@ -1,0 +1,204 @@
+using System;
+
+// -----------------------------
+// Assignment 5: Exception Handling in C#
+// -----------------------------
+class MainProgram
+{
+    static void Main()
+    {
+        Console.WriteLine("=== Q1. Handling Division by Zero ===");
+        try
+        {
+            Console.Write("Enter first number: ");
+            int a = Convert.ToInt32(Console.ReadLine());
+            Console.Write("Enter second number: ");
+            int b = Convert.ToInt32(Console.ReadLine());
+
+            int result = a / b;
+            Console.WriteLine($"Result = {result}");
+        }
+        catch (DivideByZeroException)
+        {
+            Console.WriteLine("Division by zero is not allowed.");
+        }
+        finally
+        {
+            Console.WriteLine("Execution completed.");
+        }
+
+        // -----------------------------
+        Console.WriteLine("\n=== Q2. Multiple Catch Blocks ===");
+        try
+        {
+            Console.Write("Enter an integer: ");
+            int num = Convert.ToInt32(Console.ReadLine());
+            Console.WriteLine($"You entered: {num}");
+        }
+        catch (FormatException)
+        {
+            Console.WriteLine("Invalid format! Please enter a valid integer.");
+        }
+        catch (OverflowException)
+        {
+            Console.WriteLine("Number too large or too small!");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("General error: " + ex.Message);
+        }
+
+        // -----------------------------
+        Console.WriteLine("\n=== Q3. Custom Exception — NegativeSalaryException ===");
+        try
+        {
+            Console.Write("Enter salary: ");
+            double salary = Convert.ToDouble(Console.ReadLine());
+
+            if (salary < 0)
+                throw new NegativeSalaryException("Salary cannot be negative!");
+
+            Console.WriteLine($"Salary recorded: {salary}");
+        }
+        catch (NegativeSalaryException ex)
+        {
+            Console.WriteLine("Error: " + ex.Message);
+        }
+
+        // -----------------------------
+        Console.WriteLine("\n=== Q4. Banking Scenario — InsufficientBalanceException ===");
+        double balance = 5000;
+
+        try
+        {
+            Console.Write("Enter withdrawal amount: ");
+            double withdraw = Convert.ToDouble(Console.ReadLine());
+
+            if (withdraw > balance)
+                throw new InsufficientBalanceException("Insufficient balance for withdrawal.");
+
+            balance -= withdraw;
+            Console.WriteLine($"Withdrawal successful! Remaining balance: {balance}");
+        }
+        catch (InsufficientBalanceException ex)
+        {
+            Console.WriteLine("Transaction failed: " + ex.Message);
+        }
+
+        // -----------------------------
+        Console.WriteLine("\n=== Q5. Student Marks Validation ===");
+        try
+        {
+            Student s = new Student();
+            Console.Write("Enter student marks (0–100): ");
+            s.Marks = Convert.ToInt32(Console.ReadLine());
+            Console.WriteLine($"Marks recorded: {s.Marks}");
+        }
+        catch (InvalidMarksException ex)
+        {
+            Console.WriteLine("Error: " + ex.Message);
+        }
+    }
+}
+
+// -----------------------------
+// Custom Exceptions
+// -----------------------------
+class NegativeSalaryException : Exception
+{
+    public NegativeSalaryException(string message) : base(message) { }
+}
+
+class InsufficientBalanceException : Exception
+{
+    public InsufficientBalanceException(string message) : base(message) { }
+}
+
+class InvalidMarksException : Exception
+{
+    public InvalidMarksException(string message) : base(message) { }
+}
+
+// -----------------------------
+// Supporting Class for Q5
+// -----------------------------
+class Student
+{
+    private int marks;
+    public int Marks
+    {
+        get { return marks; }
+        set
+        {
+            if (value < 0 || value > 100)
+                throw new InvalidMarksException("Marks must be between 0 and 100.");
+            marks = value;
+        }
+    }
+}
+
+// -----------------------------
+// MCQ QUESTIONS WITH ANSWERS
+// -----------------------------
+
+/*
+1. Which keyword is used to handle exceptions in C#?
+   ✅ Answer: B. try
+
+2. What does the finally block do in C#?
+   ✅ Answer: C. Executes always, whether exception occurs or not
+
+3. Which class is the base for all exceptions in C#?
+   ✅ Answer: B. Exception
+
+4. What happens if an exception is not handled?
+   ✅ Answer: A. The program terminates abnormally
+
+5. Which statement is used to manually raise an exception?
+   ✅ Answer: B. throw
+
+6. Output of dividing by zero?
+   ✅ Answer: C. DivideByZeroException
+
+7. Multiple catch blocks — correct rule?
+   ✅ Answer: B. More specific exceptions must appear before general ones
+
+8. Can finally be used without catch?
+   ✅ Answer: B. Yes
+
+9. Predict output (division code example)
+   ✅ Answer: B. Division by zero not allowed | Finally block executed
+
+10. Exception when accessing invalid array index?
+    ✅ Answer: A. IndexOutOfRangeException
+
+11. What does "throw;" inside catch do?
+    ✅ Answer: A. Rethrows the same exception
+
+12. Predict output (array example)
+    ✅ Answer: B. Index error End of program
+
+13. Use of ApplicationException class?
+    ✅ Answer: B. Used for user-defined exceptions
+
+14. Predict output (int.Parse("123A"))
+    ✅ Answer: B. Invalid number format
+
+15. Which block executes when exception occurs?
+    ✅ Answer: C. catch
+
+16. True or False: Every custom exception must inherit from System.Exception.
+    ✅ Answer: True
+
+17. What is exception propagation?
+    ✅ Answer: B. Passing an exception up the call stack until caught
+
+18. Which block is optional?
+    ✅ Answer: D. Both B and C (catch and finally are optional)
+
+19. If try and finally both have return statements?
+    ✅ Answer: B. finally’s return overrides try’s
+
+20. Custom exceptions must:
+    ✅ Answer: A. Must inherit from Exception or ApplicationException
+*/
